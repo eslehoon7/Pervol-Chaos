@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-furball-yellow: #FFD93D;
+  --color-furball-green: #6BCB77;
+  --color-furball-coral: #FF6B6B;
+  --color-furball-bg: #FFFDF2;
+}
+
+@layer base {
+  body {
+    @apply bg-furball-bg text-slate-800 font-sans selection:bg-furball-coral selection:text-white;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/40 backdrop-blur-xl border border-white/20 shadow-lg;
+  }
+  
+  .glass-dark {
+    @apply bg-black/10 backdrop-blur-xl border border-white/10 shadow-xl;
+  }
+
+  .bento-card {
+    @apply rounded-3xl overflow-hidden transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl cursor-pointer;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
